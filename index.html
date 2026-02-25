@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Tub | Home</title>
+    <script>
+        // Prevent theme flash completely by setting on exact parse
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="page-loader">
+        <div class="wash-animation">
+            <div class="loader-logo"><img src="logo.png" alt="Auto Tub" class="logo-img"></div>
+            <div class="bubbles">
+                <span class="bubble"></span>
+                <span class="bubble"></span>
+                <span class="bubble"></span>
+                <span class="bubble"></span>
+            </div>
+        </div>
+        <h2>Washing...</h2>
+    </div>
+
+    <!-- Background Blobs for Glass Theme -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav class="navbar glass">
+        <div class="logo"><img src="logo.png" alt="Auto Tub" class="logo-img"></div>
+        <div class="hamburger hover-trigger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn glass-btn hover-trigger">☀️ Light</button>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <div class="hero-content glass card fade-in tilt">
+                <h1 class="page-title main-title">Premium Car Wash Experience</h1>
+                <p>Give your car the tub treatment it deserves with our professional detailing and washing services.</p>
+                <a href="services.html" class="btn primary glass-btn hover-trigger">Explore Services</a>
+            </div>
+        </header>
+
+        <section class="features">
+            <h2 class="section-title fade-in">Why Choose Auto Tub?</h2>
+            <div class="grid">
+                <div class="card glass fade-in tilt hover-trigger">
+                    <div class="icon-xl">⚡</div>
+                    <h3>Fast & Efficient</h3>
+                    <p>Get your car shining in record time without compromising on quality.</p>
+                </div>
+                <div class="card glass fade-in tilt hover-trigger">
+                    <div class="icon-xl">🌱</div>
+                    <h3>Eco-Friendly</h3>
+                    <p>We use biodegradable products to keep both your car and the environment clean.</p>
+                </div>
+                <div class="card glass fade-in tilt hover-trigger">
+                    <div class="icon-xl">💎</div>
+                    <h3>Expert Detailers</h3>
+                    <p>Our team is trained to handle your vehicle with the utmost care.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass">
+        <p>&copy; 2026 Auto Tub Car Wash Center. All rights reserved.</p>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <button id="chatbot-toggle" class="chatbot-toggle hover-trigger">💬</button>
+        <div id="chatbot-window" class="chatbot-window hidden">
+            <div class="chat-header">
+                <h4>Auto Tub Assistant</h4>
+                <button id="close-chat" class="close-chat">&times;</button>
+            </div>
+            <div id="chat-body" class="chat-body">
+                <div class="message ai-msg">Hi! Need help with your detailing?</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button id="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

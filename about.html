@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Tub | About Us</title>
+    <script>
+        // Prevent theme flash completely by setting on exact parse
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <div id="custom-cursor-follower" class="custom-cursor-follower"></div>
+
+    <div class="page-loader" id="page-loader">
+        <div class="wash-animation">
+            <div class="loader-logo"><img src="logo.png" alt="Auto Tub" class="logo-img"></div>
+            <div class="bubbles">
+                <span class="bubble"></span><span class="bubble"></span>
+                <span class="bubble"></span><span class="bubble"></span>
+            </div>
+        </div>
+        <h2>Washing...</h2>
+    </div>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav class="navbar glass">
+        <div class="logo"><img src="logo.png" alt="Auto Tub" class="logo-img"></div>
+        <div class="hamburger hover-trigger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn glass-btn hover-trigger">☀️ Light</button>
+    </nav>
+
+    <main class="page-content">
+        <section class="about-section fade-in">
+            <h1 class="page-title section-title">About Auto Tub</h1>
+            <div class="content-wrapper grid">
+                <div class="text-content glass card tilt hover-trigger">
+                    <p>Founded with a passion for cars and cleanliness, Auto Tub is your premier destination for
+                        top-notch car washing and detailing services. We believe that a clean car is a happy car.</p>
+                    <p>Our facility is equipped with state-of-the-art washing technology and premium cleaning agents.
+                        Whether you drive a compact car, a luxury sedan, or an SUV, we treat every vehicle like our own.
+                    </p>
+                </div>
+                <div class="card glass highlight-card tilt hover-trigger">
+                    <h3>Our Mission</h3>
+                    <p>To provide exceptional car care services with a focus on quality, speed, and customer
+                        satisfaction.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass">
+        <p>&copy; 2026 Auto Tub Car Wash Center. All rights reserved.</p>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <button id="chatbot-toggle" class="chatbot-toggle hover-trigger">💬</button>
+        <div id="chatbot-window" class="chatbot-window hidden">
+            <div class="chat-header">
+                <h4>Auto Tub Assistant</h4>
+                <button id="close-chat" class="close-chat">&times;</button>
+            </div>
+            <div id="chat-body" class="chat-body">
+                <div class="message ai-msg">Hi! Need help with your detailing?</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button id="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
