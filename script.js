@@ -92,8 +92,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // 4. Snappy Intersection Observer for Fade-In
-    const fadeElements = document.querySelectorAll('.fade-in');
+    // 4. Snappy Intersection Observer for Fade-In and new animations
+    const animatedElements = document.querySelectorAll('.fade-in, .slide-up, .slide-left, .slide-right, .zoom-in');
     const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
 
-    fadeElements.forEach(el => observer.observe(el));
+    animatedElements.forEach(el => observer.observe(el));
 
 
     // 5. Intense Parallax 3D Tilt Effect on Bulky Cards
@@ -199,6 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         closeChat.addEventListener('click', () => {
             chatbotWindow.classList.add('hidden');
+            sessionStorage.setItem('chat_closed', 'true');
         });
 
         const sendMessage = () => {
@@ -219,27 +220,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 aiMsg.className = 'message ai-msg';
 
                 const lowerText = text.toLowerCase();
-                let response = "I am an AI assistant for Auto Tub! How can I help you today? You can ask about our location, contact info, services, pricing, or working hours.";
 
-                if (lowerText.includes('price') || lowerText.includes('cost') || lowerText.includes('how much')) {
-                    response = "Our prices vary depending on the service and vehicle size. Basic washes start at an affordable rate! Check out our Services page, or give us a call at 094956 20773 for an exact quote.";
-                } else if (lowerText.includes('location') || lowerText.includes('where') || lowerText.includes('address')) {
-                    response = "We are located at Bus Stop, Kuzhivila, Ulloor - Akkulam Rd, Aakkulam, Thiruvananthapuram, Kerala 695583. Come visit us!";
-                } else if (lowerText.includes('phone') || lowerText.includes('call') || lowerText.includes('contact') || lowerText.includes('number')) {
-                    response = "You can reach us directly at 094956 20773 or drop a message via our Contact page!";
-                } else if (lowerText.includes('time') || lowerText.includes('hour') || lowerText.includes('open') || lowerText.includes('close')) {
-                    response = "We are open Monday through Sunday, from 8:00 AM to 8:00 PM.";
-                } else if (lowerText.includes('service') || lowerText.includes('wash') || lowerText.includes('ceramic') || lowerText.includes('polish')) {
-                    response = "We offer a variety of services including Premium Foam Washes, Complete Interior Vacuuming, Ceramic Coating, and Waxing & Polishing. Find out more on our Services tab!";
-                } else if (lowerText.includes('hello') || lowerText.includes('hi') || lowerText.includes('hey')) {
-                    response = "Hello there! Welcome to Auto Tub. How can I assist you with your car detailing needs today?";
-                } else if (lowerText.includes('book') || lowerText.includes('appointment')) {
-                    response = "To book an appointment, please give us a call at 094956 20773 or message us through the Contact page and our team will lock in your slot!";
-                } else if (lowerText.includes('thank')) {
-                    response = "You're very welcome! Let me know if you need anything else.";
+                // If it's the very first message after asking for their name
+                if (sessionStorage.getItem('asking_name') === 'true') {
+                    sessionStorage.setItem('asking_name', 'false');
+                    sessionStorage.setItem('user_name', text);
+                    aiMsg.innerHTML = `Nice to meet you, <strong>${text}</strong>! I'm the Auto Tub Assistant.<br><br><strong>Quick Info:</strong><br>📞 Booking: <a href="tel:+919778717351" style="color: var(--primary-color);">+91 97787 17351</a><br>📍 Location: <a href="https://share.google/I43hIt9YkVxPDysiN" target="_blank" style="color: var(--primary-color);">Get Google Maps Directions</a><br>🕒 Open: 24 Hours<br><br>How can I help you today?`;
+                    chatBody.appendChild(aiMsg);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                    return;
                 }
 
-                aiMsg.textContent = response;
+                const userName = sessionStorage.getItem('user_name') || 'Friend';
+                let response = `I am an AI assistant for Auto Tub! How can I help you today, ${userName}?`;
+
+                if (lowerText.includes('price') || lowerText.includes('cost') || lowerText.includes('how much') || lowerText.includes('package') || lowerText.includes('plan')) {
+                    response = "We offer 3 unlimited body wash plans!<br><br>• <strong>1 Month:</strong> Hatchback ₹1600, Sedan ₹2000, SUV ₹2300<br>• <strong>3 Months:</strong> Hatchback ₹4100, Sedan ₹5100, SUV ₹6100<br>• <strong>6 Months:</strong> Hatchback ₹8100, Sedan ₹10100, SUV ₹11700<br><br>Check out our Services page for more info!";
+                } else if (lowerText.includes('location') || lowerText.includes('where') || lowerText.includes('address')) {
+                    response = `We are located at Bus Stop, Kuzhivila, Ulloor - Akkulam Rd in Trivandrum.<br>📍 <a href="https://share.google/I43hIt9YkVxPDysiN" target="_blank" style="color: var(--primary-color);">Click here for Maps</a>.<br>We also offer free pickup and drop off up to 3 KM!`;
+                } else if (lowerText.includes('phone') || lowerText.includes('call') || lowerText.includes('contact') || lowerText.includes('number')) {
+                    response = `You can reach us directly anytime via phone:<br>📞 <a href="tel:+919778717351" style="color: var(--primary-color);">+91 97787 17351</a><br>📞 <a href="tel:09495620773" style="color: var(--primary-color);">094956 20773</a>`;
+                } else if (lowerText.includes('time') || lowerText.includes('hour') || lowerText.includes('open') || lowerText.includes('close')) {
+                    response = "We are <strong style='color: var(--primary-color);'>OPEN 24 HOURS</strong> a day, 7 days a week! Stop by anytime.";
+                } else if (lowerText.includes('service') || lowerText.includes('wash')) {
+                    response = "Our packages include multiple full washes and <strong>unlimited</strong> body wash access for an entire month, 3 months, or 6 months! We offer free pickup and drop up to 3 KM.";
+                } else if (lowerText.includes('hello') || lowerText.includes('hi') || lowerText.includes('hey')) {
+                    response = `Hello there, <strong>${userName}</strong>! Welcome to Auto Tub. How can I assist you with your car Spa needs today?`;
+                } else if (lowerText.includes('book') || lowerText.includes('appointment')) {
+                    response = `To book an appointment or schedule a free pickup, please give us a call at <a href="tel:+919778717351" style="color: var(--primary-color);">+91 97787 17351</a> and our team will get your car sorted!`;
+                } else if (lowerText.includes('thank')) {
+                    response = `You're very welcome, <strong>${userName}</strong>! Let me know if you need anything else.`;
+                }
+
+                aiMsg.innerHTML = response;
                 chatBody.appendChild(aiMsg);
                 chatBody.scrollTop = chatBody.scrollHeight;
             }, 600);
@@ -250,25 +263,36 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'Enter') sendMessage();
         });
 
-        // 10. Formal Welcome Greeting (Session based)
-        if (!sessionStorage.getItem('greeted')) {
-            setTimeout(() => {
-                // If the user hasn't already manually opened it, pop it open with a greeting
-                if (chatbotWindow.classList.contains('hidden')) {
-                    chatbotWindow.classList.remove('hidden');
+        // 10. Smart Formal Welcome Greeting (Always triggers unless previously closed)
+        setTimeout(() => {
+            if (sessionStorage.getItem('chat_closed') === 'true') return;
 
-                    setTimeout(() => {
+            // Automatically pop up!
+            if (chatbotWindow.classList.contains('hidden')) {
+                chatbotWindow.classList.remove('hidden');
+
+                setTimeout(() => {
+                    // Only greet if it's the initial state
+                    if (chatBody.children.length <= 1) {
+                        chatBody.innerHTML = '';
                         const welcomeMsg = document.createElement('div');
                         welcomeMsg.className = 'message ai-msg';
-                        welcomeMsg.textContent = "Welcome to Auto Tub. Thank you for visiting our automobile washing center. Please let me know if you require any professional assistance with our services or bookings today.";
+
+                        const savedName = sessionStorage.getItem('user_name');
+                        if (savedName) {
+                            welcomeMsg.innerHTML = `Welcome back to Auto Tub, <strong>${savedName}</strong>!<br><br>Need a quick hookup? Call us immediately at <a href="tel:+919778717351" style="color: var(--primary-color);">+91 97787 17351</a>.<br><br>How can I assist you today?`;
+                            sessionStorage.setItem('asking_name', 'false');
+                        } else {
+                            welcomeMsg.innerHTML = "Welcome to Auto Tub! We're open 24/7.<br><br>Before we get started, may I know your name?";
+                            sessionStorage.setItem('asking_name', 'true');
+                        }
+
                         chatBody.appendChild(welcomeMsg);
                         chatBody.scrollTop = chatBody.scrollHeight;
-                    }, 600);
-                }
-            }, 3000); // 3-second delay after rendering
-
-            sessionStorage.setItem('greeted', 'true');
-        }
+                    }
+                }, 500);
+            }
+        }, 2500); // Wait for the page loader wash animation to finish before popping up
     }
 
 });

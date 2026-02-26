@@ -1,10 +1,13 @@
 body {
     font-family: sans-serif;
-    background-color: #111; /* Dark background */
-    color: #333; /* Dark text for better readability on yellow */
+    background-color: #111;
+    /* Dark background */
+    color: #333;
+    /* Dark text for better readability on yellow */
     margin: 0;
     padding: 0;
-    overflow-x: hidden; /* Hide horizontal scrollbar */
+    overflow-x: hidden;
+    /* Hide horizontal scrollbar */
 }
 
 header {
@@ -25,6 +28,7 @@ nav a {
 nav a:hover {
     background-color: rgba(255, 255, 0, 0.5);
 }
+
 .pricing-section {
     padding: 20px;
     text-align: left;
@@ -38,15 +42,18 @@ nav a:hover {
 }
 
 .pricing-card {
-    background-color: rgba(255, 255, 0, 0.2); /* Yellow Glass effect background */
+    background-color: rgba(255, 255, 0, 0.2);
+    /* Yellow Glass effect background */
     border-radius: 10px;
     padding: 20px;
     width: 200px;
     text-align: center;
-    backdrop-filter: blur(5px); /* Add blur for glass effect */
+    backdrop-filter: blur(5px);
+    /* Add blur for glass effect */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Subtle border */
 }
 
 .pricing-card h3 {
@@ -65,7 +72,8 @@ nav a:hover {
 }
 
 .book-now {
-    background-color: #4CAF50; /* Green */
+    background-color: #4CAF50;
+    /* Green */
     border: none;
     color: white;
     padding: 10px 20px;
